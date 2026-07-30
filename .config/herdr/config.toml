@@ -45,6 +45,16 @@ description = "open nvim popup in current dir"
 width = "90%"
 height = "90%"
 
+# floating popup で hunk (diff viewer) を開く
+# default の prefix+h は focus_pane_left なので shift 付きで回避
+[[keys.command]]
+key = "prefix+shift+h"
+type = "popup"
+command = "hunk diff --watch"
+description = "open hunk diff --watch popup"
+width = "90%"
+height = "90%"
+
 # 最新 origin/main (default branch) を fetch してから worktree を作成
 [[keys.command]]
 key = "prefix+shift+g"
