@@ -28,13 +28,28 @@ open_notification_target = "prefix+o"
 reload_config = "prefix+shift+r"
 # Agent 上下移動とタブリネームを楽に (Meijin_garden tip)
 rename_tab = "prefix+comma"
-previous_agent = "prefix+ctrl+n"
-next_agent = "prefix+ctrl+p"
+# prefix+ctrl+n/p は下の [[keys.command]] で「idle 以外だけを巡回」に割り当てる。
+# 全 agent 巡回したい場合はこちらを alt 側などで復活させる。
+previous_agent = "prefix+alt+p"
+next_agent = "prefix+alt+n"
 # worktree 操作
 # 標準ダイアログ (HEAD 起点) は prefix+alt+g に退避。
 # prefix+shift+g は下の [[keys.command]] で「最新 origin/main 起点で作成」に割り当て。
 new_worktree = "prefix+alt+g"          # UI ダイアログで新規作成 (格納先: [worktrees] directory)
 open_worktree = "prefix+shift+o"
+
+# idle 以外 (working / needs-attention / done) の agent だけを巡回
+[[keys.command]]
+key = "prefix+ctrl+n"
+type = "shell"
+command = "sh ~/.config/herdr/cycle-active-agent.sh next"
+description = "focus next non-idle agent"
+
+[[keys.command]]
+key = "prefix+ctrl+p"
+type = "shell"
+command = "sh ~/.config/herdr/cycle-active-agent.sh prev"
+description = "focus previous non-idle agent"
 
 # floating popup で nvim を開いてファイル閲覧 (カレントディレクトリを開く)
 [[keys.command]]
