@@ -37,6 +37,7 @@ next_agent = "prefix+alt+n"
 # prefix+shift+g は下の [[keys.command]] で「最新 origin/main 起点で作成」に割り当て。
 new_worktree = "prefix+alt+g"          # UI ダイアログで新規作成 (格納先: [worktrees] directory)
 open_worktree = "prefix+shift+o"
+remove_worktree = "prefix+shift+x"     # 確認ダイアログ付きで worktree を削除 (default は未割り当て)
 
 # idle 以外 (working / needs-attention / done) の agent だけを巡回
 [[keys.command]]
