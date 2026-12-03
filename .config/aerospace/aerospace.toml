@@ -22,10 +22,13 @@ default-root-container-orientation = 'auto'
 # Mouse follows focus when the focused monitor changes
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Mouse follows the focused window
+on-focus-changed = ['move-mouse window-lazy-center']
+
 automatically-unhide-macos-hidden-apps = false
 
-# Auto 2x2 grid: when the 4th tiling window appears on the focused workspace
 on-window-detected = [
+    # Auto layout: arrange the focused workspace when the 3rd / 4th tiling window appears
     {
         if = 'true',
         check-further-callbacks = true,
@@ -65,6 +68,7 @@ on-window-detected = [
     cmd-shift-k = 'move up'
     cmd-shift-l = 'move right'
     cmd-shift-f = 'fullscreen'
+    cmd-shift-g = 'layout floating tiling' # toggle floating
 
     # join with the neighbor window (builds nested splits, e.g. 2x2 grid)
     cmd-ctrl-h = 'join-with left'
